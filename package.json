@@ -1,0 +1,35 @@
+{
+  "name": "api-rest",
+  "version": "1.0.0",
+  "main": "dist/index.js",
+  "scripts": {
+    "start": "tsx src/index.ts",
+    "start:dev": " tsx --watch src/index.ts",
+    "build": "rimraf dist && tsup src/index.ts --format cjs,esm --dts --minify",
+    "db:generate":"drizzle-kit generate:pg",
+    "db:migrate":"tsc src/db/migrate.ts",
+    "db:studio":"drizzle-kit studio"
+     
+  },
+  "keywords": [],
+  "author": "Austin",
+  "license": "ISC",
+  "description": "A rest API built with Express and Drizzle ORM",
+  "dependencies": {
+    "dotenv": "^17.2.3",
+    "drizzle-orm": "^0.45.1",
+    "express": "^5.2.1",
+    "pg": "^8.17.2",
+    "rimraf": "^6.1.2"
+  },
+  "devDependencies": {
+    "@faker-js/faker": "^10.2.0",
+    "@types/express": "^5.0.6",
+    "@types/node": "^25.0.10",
+    "@types/pg": "^8.16.0",
+    "drizzle-kit": "^0.31.8",
+    "tsup": "^8.5.1",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3"
+  }
+}
